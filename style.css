@@ -1,0 +1,17 @@
+body{font-family:Arial;margin:0;padding:0;background:#f0f0f0;}
+header{background:#111;color:#fff;padding:10px;display:flex;align-items:center;}
+.hamburger{font-size:20px;cursor:pointer;margin-right:10px;}
+#sideMenu{width:200px;background:#333;color:#fff;position:fixed;top:0;left:-200px;height:100%;overflow:auto;transition:0.3s;padding-top:60px;}
+#sideMenu a{display:block;color:#fff;padding:10px;text-decoration:none;}
+#sideMenu a:hover{background:#575757;}
+.tab-content{margin-left:0;padding:20px;display:none;background:#fff;min-height:90vh;}
+.activeTab{display:block;}
+input, select{padding:10px;margin:5px 0;width:95%;font-size:16px;}
+button{padding:12px 20px;margin:5px 0;cursor:pointer;border-radius:8px;font-size:16px;}
+.collapsible{background:#111;color:#fff;padding:8px;border:none;width:100%;text-align:left;outline:none;font-size:16px;}
+.content{display:none;padding:10px;background:#e0e0e0;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+table,th,td{border:1px solid #999;}
+th,td{padding:8px;text-align:center;}
+#homeGrid div:hover{background:#ccc;}
+#tenureButtons button{margin-right:5px;}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance & EMI Loan Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="hamburger" onclick="toggleMenu()">&#9776;</span>
+  <h2 style="margin:0;font-size:18px;">Finance & EMI Loan Calculator</h2>
+</header>
+<div id="sideMenu">
+  <a href="#" onclick="openTab('home')">Home</a>
+  <a href="#" onclick="openTab('emi')">EMI Calculator</a>
+  <a href="#" onclick="openTab('rd')">RD Calculator</a>
+  <a href="#" onclick="openTab('fd')">FD Calculator</a>
+  <a href="#" onclick="openTab('sip')">SIP Calculator</a>
+  <a href="#" onclick="openTab('ppf')">PPF Calculator</a>
+  <a href="#" onclick="openTab('gst')">GST Calculator</a>
+</div>
+<div id="home" class="tab-content activeTab">
+  <h3>Welcome!</h3>
+  <p>Select a calculator from the menu or below:</p>
+  <div id="homeGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;"></div>
+</div>
+<div id="emi" class="tab-content">
+  <h3>Flat Interest EMI Calculator</h3>
+  <input type="number" id="productAmount" placeholder="Product Amount">
+  <input type="number" id="marginMoney" placeholder="Margin Money">
+  <input type="number" id="processPercent" placeholder="Processing Fee %">
+  <input type="number" id="stamp" placeholder="Stamp Charges">
+  <input type="number" id="extra" placeholder="Extra Charges">
+  <input type="number" id="owner" placeholder="Owner Contribution">
+  <input type="number" id="rate" placeholder="Interest Rate % per year">
+  <input type="number" id="tenure" placeholder="Tenure (months)">
+  <button onclick="calculateFlatEMI()">Calculate EMI</button>
+  <div id="emiResult"></div>
+  <button class="collapsible">Show Monthly Breakdown</button>
+  <div class="content" id="monthlyBreakdown"></div>
+</div>
+<div id="rd" class="tab-content">
+  <h3>Recurring Deposit Calculator</h3>
+  <input type="number" id="rdAmount" placeholder="Monthly Deposit">
+  <input type="number" id="rdRate" placeholder="Interest Rate % per year">
+  <input type="number" id="rdTenure" placeholder="Tenure (months)">
+  <button onclick="calculateRD()">Calculate RD</button>
+  <div id="rdResult"></div>
+  <button class="collapsible">Show Monthly Breakdown</button>
+  <div class="content" id="rdBreakdown"></div>
+</div>
+<div id="fd" class="tab-content">
+  <h3>Fixed Deposit Calculator</h3>
+  <input type="number" id="fdAmount" placeholder="Deposit Amount">
+  <input type="number" id="fdRate" placeholder="Interest Rate % per year">
+  <input type="number" id="fdTenure" placeholder="Tenure (months)">
+  <button onclick="calculateFD()">Calculate FD</button>
+  <div id="fdResult"></div>
+  <button class="collapsible">Show Monthly Breakdown</button>
+  <div class="content" id="fdBreakdown"></div>
+</div>
+<div id="sip" class="tab-content">
+  <h3>SIP Calculator</h3>
+  <input type="number" id="sipAmount" placeholder="Monthly Investment">
+  <input type="number" id="sipRate" placeholder="Interest Rate % per year">
+  <input type="number" id="sipTenure" placeholder="Tenure (months)">
+  <label for="sipFrequency">Frequency:</label>
+  <select id="sipFrequency">
+    <option value="1">Monthly</option>
+    <option value="3">Quarterly</option>
+  </select>
+  <button onclick="calculateSIP()">Calculate SIP</button>
+  <div id="sipResult"></div>
+  <button class="collapsible">Show Monthly Breakdown</button>
+  <div class="content" id="sipBreakdown"></div>
+</div>
+<div id="ppf" class="tab-content">
+  <h3>PPF Calculator</h3>
+  <input type="number" id="ppfAmount" placeholder="Annual Contribution">
+  <input type="number" id="ppfRate" placeholder="Interest Rate % per year">
+  <input type="number" id="ppfTenure" placeholder="Tenure (years)">
+  <label><input type="checkbox" id="ppfPartial"/> Allow Partial Withdrawal</label>
+  <button onclick="calculatePPF()">Calculate PPF</button>
+  <div id="ppfResult"></div>
+  <button class="collapsible">Show Yearly Breakdown</button>
+  <div class="content" id="ppfBreakdown"></div>
+</div>
+<div id="gst" class="tab-content">
+  <h3>GST Calculator</h3>
+  <input type="number" id="gstAmount" placeholder="Amount">
+  <label>GST Rate:</label>
+  <select id="gstRateSelect" onchange="document.getElementById('gstRate').value=this.value">
+    <option value="5">5%</option>
+    <option value="12">12%</option>
+    <option value="18" selected>18%</option>
+    <option value="28">28%</option>
+  </select>
+  <input type="hidden" id="gstRate"/>
+  <button onclick="calculateGST()">Calculate GST</button>
+  <div id="gstResult"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
